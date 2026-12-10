@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚠️ DO NOT PRESS</title>
+  <style>
+    :root {
+      --bg-color: #070709;
+      --danger-red: #dc2626;
+      --blood-red: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-color);
+      color: #e5e7eb;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+
+    /* CRT Scanlines & Creepy Vignette Overlay */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.95) 100%);
+      z-index: 10;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.35) 50%
+      );
+      background-size: 100% 4px;
+      z-index: 11;
+      opacity: 0.4;
+    }
+
+    /* Headline & Glitch Effect */
+    #headline {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      z-index: 5;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    #subtext {
+      color: #9ca3af;
+      max-width: 520px;
+      min-height: 48px;
+      font-size: 1.05rem;
+      z-index: 5;
+      margin-bottom: 40px;
+    }
+
+    .glitch {
+      animation: glitch-skew 0.3s infinite linear alternate-reverse;
+      color: #ef4444 !important;
+      text-shadow: 3px 0 #00ffff, -3px 0 #ff0000;
+    }
+
+    @keyframes glitch-skew {
+      0% { transform: skew(0deg); }
+      20% { transform: skew(-8deg); }
+      40% { transform: skew(8deg); }
+      60% { transform: skew(-4deg); }
+      80% { transform: skew(5deg); }
+      100% { transform: skew(0deg); }
+    }
+
+    /* 3D Industrial Housing + Push Button */
+    .button-housing {
+      position: relative;
+      z-index: 6;
+      padding: 22px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #27272a, #18181b);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.9),
+        inset 0 2px 4px rgba(255, 255, 255, 0.12),
+        0 0 0 6px #09090b,
+        0 0 0 9px #3f3f46;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-3d {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      /* Top glossy dome gradient */
+      background: radial-gradient(circle at 35% 30%, #ff5a5a, #dc2626 55%, #7f1d1d 100%);
+      /* 3D Extruded Cylinder Base + Glow */
+      box-shadow:
+        0 14px 0 #5c0f0f,
+        0 18px 0 #3b0707,
+        0 26px 35px rgba(0, 0, 0, 0.95),
+        0 0 30px rgba(220, 38, 38, 0.45),
+        inset 0 6px 12px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.5);
+      transform: translateY(-10px);
+      transition: transform 0.06s cubic-bezier(0.3, 0.7, 0.4, 1.5), box-shadow 0.06s ease;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(1.08);
+      box-shadow:
+        0 14px 0 #5c0f0f,
+        0 18px 0 #3b0707,
+        0 26px 45px rgba(220, 38, 38, 0.65),
+        0 0 45px rgba(239, 68, 68, 0.7),
+        inset 0 6px 12px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Physical Press-Down State */
+    .btn-3d:active,
+    .btn-3d.pressed {
+      transform: translateY(4px);
+      box-shadow:
+        0 3px 0 #5c0f0f,
+        0 5px 0 #3b0707,
+        0 8px 15px rgba(0, 0, 0, 0.9),
+        0 0 60px rgba(239, 68, 68, 0.9),
+        inset 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Screen Shake Animations */
+    .shake-light {
+      animation: shake 0.25s ease-in-out;
+    }
+    .shake-violent {
+      animation: shake-hard 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-5px, 4px) rotate(-1deg); }
+      50% { transform: translate(5px, -4px) rotate(1deg); }
+      75% { transform: translate(-4px, -3px) rotate(-0.5deg); }
+    }
+
+    @keyframes shake-hard {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-10px, -8px) rotate(-2deg); }
+      30% { transform: translate(10px, 6px) rotate(2deg); }
+      50% { transform: translate(-8px, 10px) rotate(-1.5deg); }
+      70% { transform: translate(8px, -10px) rotate(1.5deg); }
+      90% { transform: translate(-6px, 4px) rotate(-1deg); }
+    }
+
+    /* Creepy Floating Phantom Messages */
+    .ghost-text {
+      position: fixed;
+      color: rgba(239, 68, 68, 0.75);
+      font-weight: bold;
+      font-size: 1rem;
+      pointer-events: none;
+      z-index: 4;
+      animation: floatFade 2.2s forwards ease-out;
+      text-shadow: 0 0 8px rgba(220, 38, 38, 0.8);
+    }
+
+    @keyframes floatFade {
+      0% { opacity: 0; transform: scale(0.8) translateY(0); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.2) translateY(-40px); }
+    }
+
+    /* Blood Flash Overlay */
+    #flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #dc2626;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.1s ease-out;
+    }
+
+    /* Bottom Telemetry Bar */
+    .stats {
+      position: fixed;
+      bottom: 18px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      z-index: 15;
+      letter-spacing: 1px;
+    }
+    .stats span {
+      color: #ef4444;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="vignette" id="vignette"></div>
+  <div class="scanlines"></div>
+  <div id="flash-overlay"></div>
+
+  <h1 id="headline">DO NOT TOUCH THE BUTTON</h1>
+  <p id="subtext">System containment is stable. Keep your cursor away.</p>
+
+  <div class="button-housing" id="housing">
+    <button class="btn-3d" id="danger-btn">DO NOT<br>PRESS</button>
+  </div>
+
+  <div class="stats">
+    BREACH ATTEMPTS: <span id="counter">0</span> | STATUS: <span id="status-text">SECURE</span>
+  </div>
+
+  <script>
+    const stages = [
+      { head: "I SAID DO NOT PRESS IT.", sub: "Why would you immediately disobey a warning?", status: "CAUTION" },
+      { head: "STOP.", sub: "You just unlocked the outer containment seal.", status: "WARNING" },
+      { head: "DID YOU HEAR THAT?", sub: "Something inside the server just woke up.", status: "UNSTABLE" },
+      { head: "IT KNOWS YOUR IP ADDRESS.", sub: "Stop clicking before it finishes tracing your location.", status: "BREACH" },
+      { head: "LOOK BEHIND YOU.", sub: "Don't turn around too fast.", status: "CRITICAL" },
+      { head: "WHY ARE YOU STILL CLICKING?!", sub: "CONTAINMENT FAILED. IT IS IN YOUR BROWSER.", status: "COMPROMISED" },
+      { head: "T O O   L A T E .", sub: "Every click feeds it. Google Analytics is watching you too.", status: "FATAL ERROR" }
+    ];
+
+    const whispers = [
+      "STOP IT", "DON'T", "IT SEES YOU", "RUN", "BEHIND YOU",
+      "SYSTEM CORRUPTED", "404 SOUL NOT FOUND", "WHY DID YOU PRESS IT", "HELP ME"
+    ];
+
+    let clicks = 0;
+    let audioCtx = null;
+
+    const btn = document.getElementById("danger-btn");
+    const housing = document.getElementById("housing");
+    const headline = document.getElementById("headline");
+    const subtext = document.getElementById("subtext");
+    const counter = document.getElementById("counter");
+    const statusText = document.getElementById("status-text");
+    const vignette = document.getElementById("vignette");
+    const flash = document.getElementById("flash-overlay");
+
+    // Synthesize eerie mechanical click + horror bass drone using Web Audio API
+    function playScarySound(level) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const now = audioCtx.currentTime;
+
+        // 1. Heavy mechanical thud
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = level > 4 ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(140 - Math.min(level * 8, 80), now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.25);
+
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+
+        // 2. High-pitched dissonance screech on deeper clicks
+        if (level >= 4) {
+          const screech = audioCtx.createOscillator();
+          const screechGain = audioCtx.createGain();
+          screech.type = "sine";
+          screech.frequency.setValueAtTime(600 + level * 95, now);
+          screech.frequency.linearRampToValueAtTime(220, now + 0.45);
+
+          screechGain.gain.setValueAtTime(0.12, now);
+          screechGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+          screech.connect(screechGain);
+          screechGain.connect(audioCtx.destination);
+          screech.start(now);
+          screech.stop(now + 0.45);
+        }
+      } catch (e) {
+        // Ignore if browser blocks audio before gesture
+      }
+    }
+
+    function spawnGhostText() {
+      const el = document.createElement("div");
+      el.className = "ghost-text";
+      el.textContent = whispers[Math.floor(Math.random() * whispers.length)];
+      el.style.left = Math.random() * 80 + 10 + "%";
+      el.style.top = Math.random() * 80 + 10 + "%";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function triggerFlash(opacity = 0.35) {
+      flash.style.opacity = opacity;
+      setTimeout(() => { flash.style.opacity = 0; }, 90);
+    }
+
+    btn.addEventListener("click", () => {
+      clicks++;
+      counter.textContent = clicks;
+
+      // Track custom event in Google Analytics 4
+      if (typeof gtag === "function") {
+        gtag("event", "scary_button_press", {
+          click_number: clicks,
+          horror_stage: Math.min(clicks, stages.length)
+        });
+      }
+
+      playScarySound(clicks);
+
+      // Update stage text
+      const stage = stages[Math.min(clicks - 1, stages.length - 1)];
+      headline.textContent = stage.head;
+      subtext.textContent = stage.sub;
+      statusText.textContent = stage.status;
+
+      // Escalating visual horror effects
+      if (clicks >= 2) {
+        document.body.classList.remove("shake-light");
+        void document.body.offsetWidth; // restart animation
+        document.body.classList.add("shake-light");
+        vignette.style.boxShadow = `inset 0 0 ${Math.min(clicks * 25, 220)}px rgba(185, 28, 28, 0.85)`;
+      }
+
+      if (clicks >= 3) {
+        spawnGhostText();
+        triggerFlash(0.25);
+      }
+
+      if (clicks >= 5) {
+        headline.classList.add("glitch");
+        spawnGhostText();
+        spawnGhostText();
+        // Button dodges slightly to panic the user
+        const x = Math.floor(Math.random() * 140) - 70;
+        const y = Math.floor(Math.random() * 100) - 50;
+        housing.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      if (clicks >= 8) {
+        document.body.classList.add("shake-violent");
+        triggerFlash(0.65);
+        document.body.style.backgroundColor = clicks % 2 === 0 ? "#1f0404" : "#050505";
+        btn.innerHTML = "HELP<br>ME";
+        for (let i = 0; i < 4; i++) spawnGhostText();
+      }
+    });
+  </script>
+</body>
+</html>
